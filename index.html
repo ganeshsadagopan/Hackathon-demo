@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Demo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 20px;
+            background: #f0f2f5;
+        }
+        h1 { color: #0078d4; }
+        button {
+            background: #0078d4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px 4px;
+        }
+        button:hover { background: #005a9e; }
+        #result {
+            margin-top: 20px;
+            padding: 16px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            white-space: pre-wrap;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hackathon Demo - Azure Deployment</h1>
+    <p>Click any button below to call the FastAPI backend:</p>
+
+    <button onclick="fetchData()">Get Data</button>
+    <button onclick="checkHealth()">Health Check</button>
+
+    <div id="result"></div>
+
+    <script>
+        const resultDiv = document.getElementById('result');
+
+        async function fetchData() {
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Loading...';
+            try {
+                const res = await fetch('/api/data');
+                const data = await res.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                resultDiv.textContent = 'Error: ' + err.message;
+            }
+        }
+
+        async function checkHealth() {
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Loading...';
+            try {
+                const res = await fetch('/api/health');
+                const data = await res.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                resultDiv.textContent = 'Error: ' + err.message;
+            }
+        }
+    </script>
+</body>
+</html>
